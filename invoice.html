@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RandLedger | South African Freelance Invoice & Financial Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="invoice.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- Constant Header Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#builder" class="brand-block" data-nav="builder">
+        <div class="brand-mark">RL</div>
+        <span class="brand-title">RaymondLedger</span>
+        <span class="brand-tag">ZA Billing & Finance</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-btn active" data-target="builder">Invoice Builder</button>
+        <button type="button" class="nav-btn" data-target="guide">SA Tax & Financial Literacy</button>
+        <button type="button" class="nav-btn" data-target="blueprint">Product & Figma Blueprint</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- VIEW 1: INVOICE BUILDER -->
+    <section id="view-builder" class="view-section active">
+      <div class="workspace-toolbar">
+        <div class="toolbar-info">
+          <h1>South African Invoice Workspace</h1>
+          <p>Exact ZAR cent-level arithmetic, SARS-compliant VAT fields, and instant A4 PDF export.</p>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn" id="loadSampleBtn">Load Sample Data</button>
+          <button type="button" class="btn" id="clearFormBtn">Clear Fields</button>
+          <button type="button" class="btn" id="printInvoiceBtn">Print Sheet</button>
+          <button type="button" class="btn btn-primary" id="downloadPdfBtn">Download PDF Invoice</button>
+        </div>
+      </div>
+
+      <!-- Mobile Pane Switcher -->
+      <div class="mobile-split-toggle" id="mobilePaneSwitch">
+        <button type="button" class="active" data-pane="editor">Edit Details</button>
+        <button type="button" data-pane="preview">Preview A4 Invoice</button>
+      </div>
+
+      <div class="builder-grid" id="builderGrid" data-mobile-pane="editor">
+        <!-- Left Column: Editor Forms -->
+        <div class="editor-column">
+
+          <!-- 1. Branding & Logo -->
+          <div class="form-card">
+            <div class="card-header">
+              <span class="card-title">1. Brand Logo & Supplier Details</span>
+              <span class="card-subtitle">CIPC & SARS Registration</span>
+            </div>
+
+            <div class="logo-upload-area" style="margin-bottom: 16px;">
+              <div class="logo-thumb-box" id="logoThumbBox">No Logo</div>
+              <div class="logo-controls">
+                <label for="logoInput">Upload Studio or Company Logo (PNG, JPG, SVG)</label>
+                <div class="logo-btn-row">
+                  <input type="file" id="logoInput" accept="image/png, image/jpeg, image/svg+xml" style="font-size: 12px; padding: 4px;">
+                  <button type="button" class="btn btn-sm" id="removeLogoBtn">Remove</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="senderName">Business / Freelancer Name</label>
+                <input type="text" id="senderName" placeholder="e.g. Karoo Digital Studio (Pty) Ltd">
+              </div>
+              <div class="field-group">
+                <label for="senderReg">CIPC Registration / ID Ref</label>
+                <input type="text" id="senderReg" placeholder="e.g. 2024/184920/07">
+              </div>
+              <div class="field-group">
+                <label for="senderEmail">Email Address</label>
+                <input type="email" id="senderEmail" placeholder="billing@karoodigital.co.za">
+              </div>
+              <div class="field-group">
+                <label for="senderPhone">Contact Number</label>
+                <input type="tel" id="senderPhone" placeholder="+27 11 463 8210">
+              </div>
+              <div class="field-group full-span">
+                <label for="senderAddress">Physical / Postal Address</label>
+                <input type="text" id="senderAddress" placeholder="42 Jan Smuts Avenue, Rosebank, Johannesburg, 2196">
+              </div>
+            </div>
+
+            <div class="toggle-row" style="margin-top: 14px;">
+              <div class="toggle-label-group">
+                <span class="toggle-title">Registered SARS VAT Vendor (15%)</span>
+                <span class="toggle-desc">Enables "Tax Invoice" header and 15% Value-Added Tax calculation</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="vatRegisteredToggle" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="field-group" id="senderVatGroup" style="margin-top: 12px;">
+              <label for="senderVat">Supplier 10-Digit SARS VAT Number</label>
+              <input type="text" id="senderVat" maxlength="10" placeholder="e.g. 4120294812">
+            </div>
+          </div>
+
+          <!-- 2. Client Details -->
+          <div class="form-card">
+            <div class="card-header">
+              <span class="card-title">2. Client Details (Bill To)</span>
+              <span class="card-subtitle">Recipient Information</span>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="clientName">Client / Company Name</label>
+                <input type="text" id="clientName" placeholder="e.g. Table Bay Logistics Group">
+              </div>
+              <div class="field-group">
+                <label for="clientVat">Client VAT Number (Optional)</label>
+                <input type="text" id="clientVat" maxlength="10" placeholder="e.g. 4890123456">
+              </div>
+              <div class="field-group">
+                <label for="clientEmail">Client Email</label>
+                <input type="email" id="clientEmail" placeholder="accounts@tablebaylogistics.co.za">
+              </div>
+              <div class="field-group">
+                <label for="clientPo">Purchase Order / Project Ref</label>
+                <input type="text" id="clientPo" placeholder="PO-2026-884">
+              </div>
+              <div class="field-group full-span">
+                <label for="clientAddress">Client Billing Address</label>
+                <input type="text" id="clientAddress" placeholder="18 Bree Street, Cape Town City Centre, 8001">
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Invoice Metadata -->
+          <div class="form-card">
+            <div class="card-header">
+              <span class="card-title">3. Invoice Metadata & Terms</span>
+              <span class="card-subtitle">Dates & Numbering</span>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="invoiceNumber">Invoice Number</label>
+                <input type="text" id="invoiceNumber" placeholder="INV-2026-001">
+              </div>
+              <div class="field-group">
+                <label for="paymentTerms">Payment Terms</label>
+                <select id="paymentTerms">
+                  <option value="0">Due on Receipt</option>
+                  <option value="7">Net 7 Days</option>
+                  <option value="14" selected>Net 14 Days</option>
+                  <option value="30">Net 30 Days</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="issueDate">Issue Date</label>
+                <input type="date" id="issueDate">
+              </div>
+              <div class="field-group">
+                <label for="dueDate">Due Date</label>
+                <input type="date" id="dueDate">
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Line Items & Precision Math -->
+          <div class="form-card">
+            <div class="card-header">
+              <span class="card-title">4. Scope of Work & Line Items (ZAR)</span>
+              <button type="button" class="btn btn-sm btn-primary" id="addItemBtn">+ Add Line Item</button>
+            </div>
+
+            <div class="items-table-wrap">
+              <table class="editor-items-table">
+                <thead>
+                  <tr>
+                    <th class="col-desc">Service / Deliverable</th>
+                    <th class="col-qty">Qty / Hrs</th>
+                    <th class="col-rate">Unit Rate (R)</th>
+                    <th class="col-disc">Disc %</th>
+                    <th class="col-act">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="lineItemsBody">
+                  <!-- Populated via JavaScript -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="form-grid-2" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-light);">
+              <div class="field-group">
+                <label for="depositPaid">Retainer / Deposit Already Paid (ZAR)</label>
+                <input type="number" id="depositPaid" min="0" step="0.01" value="0">
+              </div>
+              <div class="field-group">
+                <label for="invoiceNotes">Terms & Project Notes</label>
+                <input type="text" id="invoiceNotes" placeholder="Thank you for your business. Please use invoice number as EFT reference.">
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. South African EFT Banking Details -->
+          <div class="form-card">
+            <div class="card-header">
+              <span class="card-title">5. South African EFT Banking Details</span>
+              <span class="card-subtitle">Universal Branch Codes</span>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="bankName">South African Bank</label>
+                <select id="bankName">
+                  <option value="First National Bank (FNB)" data-code="250655">First National Bank (FNB)</option>
+                  <option value="Standard Bank" data-code="051001">Standard Bank</option>
+                  <option value="Absa Bank" data-code="632005">Absa Bank</option>
+                  <option value="Nedbank" data-code="198765">Nedbank</option>
+                  <option value="Capitec Business" data-code="470010">Capitec Business</option>
+                  <option value="Investec Bank" data-code="580105">Investec Bank</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="branchCode">Universal Branch Code</label>
+                <input type="text" id="branchCode" value="250655">
+              </div>
+              <div class="field-group">
+                <label for="accountHolder">Account Holder Name</label>
+                <input type="text" id="accountHolder" placeholder="Raymond Digital Studio (Pty) Ltd">
+              </div>
+              <div class="field-group">
+                <label for="accountNumber">Account Number</label>
+                <input type="text" id="accountNumber" placeholder="62849103742">
+              </div>
+              <div class="field-group">
+                <label for="accountType">Account Type</label>
+                <select id="accountType">
+                  <option value="Business Current / Cheque">Business Current / Cheque</option>
+                  <option value="Business Savings">Business Savings</option>
+                  <option value="Sole Proprietor Cheque">Sole Proprietor Cheque</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="eftReference">Payment Reference Format</label>
+                <input type="text" id="eftReference" placeholder="INV-2026-001">
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Live A4 Preview -->
+        <div class="preview-column">
+          <div class="preview-shell">
+            <article class="invoice-sheet" id="invoiceSheet">
+              <div>
+                <div class="inv-top-bar"></div>
+
+                <!-- Header -->
+                <div class="inv-header">
+                  <div class="inv-brand-side">
+                    <img id="prevLogo" class="inv-logo-img" alt="Company Logo" style="display: none;">
+                    <div class="inv-sender-name" id="prevSenderName">RaymondLedger Digital Studio (Pty) Ltd</div>
+                    <div class="inv-sender-meta">
+                      <div id="prevSenderReg">Reg: 2024/184920/07</div>
+                      <div id="prevSenderVat">VAT No: 4120294812</div>
+                      <div id="prevSenderAddress">42 Jan Smuts Avenue, Rosebank, Johannesburg, 2196</div>
+                      <div id="prevSenderContact">billing@karoodigital.co.za | +27 11 463 8210</div>
+                    </div>
+                  </div>
+
+                  <div class="inv-doc-side">
+                    <div class="inv-doc-label" id="prevDocType">TAX <span>INVOICE</span></div>
+                    <table class="inv-meta-table">
+                      <tr>
+                        <td>Invoice No:</td>
+                        <td id="prevInvNum">INV-2026-001</td>
+                      </tr>
+                      <tr>
+                        <td>Issue Date:</td>
+                        <td id="prevIssueDate">2026-12-11</td>
+                      </tr>
+                      <tr>
+                        <td>Due Date:</td>
+                        <td id="prevDueDate">2026-12-25</td>
+                      </tr>
+                      <tr id="prevPoRow">
+                        <td>Reference / PO:</td>
+                        <td id="prevPo">PO-2026-884</td>
+                      </tr>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Bill To & Summary Strip -->
+                <div class="inv-parties">
+                  <div>
+                    <div class="inv-section-tag">Billed To</div>
+                    <div class="inv-client-name" id="prevClientName">Table Bay Logistics Group</div>
+                    <div class="inv-party-text">
+                      <div id="prevClientVat">Client VAT: 4890123456</div>
+                      <div id="prevClientAddress">18 Bree Street, Cape Town City Centre, 8001</div>
+                      <div id="prevClientEmail">accounts@tablebaylogistics.co.za</div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="inv-section-tag">Payment Summary</div>
+                    <div class="inv-party-text">
+                      <div>Currency: South African Rand (ZAR)</div>
+                      <div id="prevTermsText">Terms: Net 14 Days</div>
+                      <div id="prevTaxStatusText">Tax Treatment: Standard 15% SA VAT</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Line Items Table -->
+                <table class="inv-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 44%;">Description</th>
+                      <th class="num" style="width: 12%;">Qty</th>
+                      <th class="num" style="width: 18%;">Unit Price</th>
+                      <th class="num" style="width: 10%;">Disc</th>
+                      <th class="num" style="width: 16%;">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="prevItemsBody">
+                    <!-- Rendered by JS -->
+                  </tbody>
+                </table>
+
+                <!-- Banking & Totals -->
+                <div class="inv-bottom-grid">
+                  <div class="inv-bank-box">
+                    <div class="inv-section-tag" style="margin-bottom: 8px;">Electronic Funds Transfer (EFT) Details</div>
+                    <div class="inv-bank-grid">
+                      <span class="inv-bank-key">Bank:</span>
+                      <span class="inv-bank-val" id="prevBankName">First National Bank (FNB)</span>
+
+                      <span class="inv-bank-key">Account Holder:</span>
+                      <span class="inv-bank-val" id="prevAccHolder">RaymondLedger Digital Studio (Pty) Ltd</span>
+
+                      <span class="inv-bank-key">Account No:</span>
+                      <span class="inv-bank-val" id="prevAccNum">62849103742</span>
+
+                      <span class="inv-bank-key">Branch Code:</span>
+                      <span class="inv-bank-val" id="prevBranchCode">250655</span>
+
+                      <span class="inv-bank-key">Account Type:</span>
+                      <span class="inv-bank-val" id="prevAccType">Business Current / Cheque</span>
+
+                      <span class="inv-bank-key">Reference:</span>
+                      <span class="inv-bank-val" id="prevEftRef" style="color: #EA580C;">INV-2026-001</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <table class="inv-totals-table">
+                      <tr>
+                        <td>Subtotal (Excl. Tax):</td>
+                        <td id="prevSubtotal">R 0.00</td>
+                      </tr>
+                      <tr id="prevDiscountRow">
+                        <td>Line Discounts:</td>
+                        <td id="prevDiscount">- R 0.00</td>
+                      </tr>
+                      <tr>
+                        <td>Taxable Amount:</td>
+                        <td id="prevTaxable">R 0.00</td>
+                      </tr>
+                      <tr id="prevVatRow">
+                        <td>VAT (15.0%):</td>
+                        <td id="prevVatAmount">R 0.00</td>
+                      </tr>
+                      <tr class="total-row">
+                        <td>Total Invoice (ZAR):</td>
+                        <td id="prevTotal">R 0.00</td>
+                      </tr>
+                      <tr id="prevDepositRow">
+                        <td>Less Retainer Paid:</td>
+                        <td id="prevDeposit">- R 0.00</td>
+                      </tr>
+                      <tr class="balance-row">
+                        <td>Balance Due (ZAR):</td>
+                        <td id="prevBalance">R 0.00</td>
+                      </tr>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="inv-notes-area">
+                  <strong>Notes & Settlement Terms:</strong>
+                  <span id="prevNotes">Thank you for your business. Please use the invoice number as your EFT payment reference.</span>
+                </div>
+                <div class="inv-sheet-footer">
+                  <span>Generated via RandLedger ZA</span>
+                  <span id="prevFooterReg">Reg: 2024/184920/07</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: SA TAX & FINANCIAL LITERACY -->
+    <section id="view-guide" class="view-section">
+      <div class="guide-header">
+        <h2>South African Freelance Financial Literacy & Quantitative Tools</h2>
+        <p>Practical billing compliance under SARS rules combined with financial engineering principles for independent web designers, developers, and consultants operating in South Africa.</p>
+      </div>
+
+      <div class="guide-grid">
+        <!-- Card 1: SARS Compliance -->
+        <article class="info-card">
+          <h3><span class="accent-dot"></span> SARS Tax Invoice Requirements</h3>
+          <p>Under Section 20 of the South African Value-Added Tax Act, an invoice must contain specific fields to be legally valid for input tax claims:</p>
+          <ul>
+            <li><strong>Document Title:</strong> Must prominently display the words "Tax Invoice" if the supplier is a registered VAT vendor.</li>
+            <li><strong>Threshold Rule:</strong> Compulsory VAT registration applies once taxable supplies exceed R1,000,000 in any 12-month period (voluntary registration starts at R50,000).</li>
+            <li><strong>Full Tax Invoice (Above R5,000):</strong> Must include both the supplier and recipient's names, addresses, and VAT registration numbers, an individual serialized number, issue date, and clear description of services.</li>
+          </ul>
+        </article>
+
+        <!-- Card 2: Cash Flow & Time Value of Money -->
+        <article class="info-card">
+          <h3><span class="accent-dot"></span> Working Capital & Receivables Discipline</h3>
+          <p>From a financial engineering perspective, an unpaid invoice is a zero-coupon short-term receivable carrying credit and liquidity risk:</p>
+          <ul>
+            <li><strong>Milestone Deposits:</strong> Requesting a 40% to 50% upfront retainer reduces working capital strain and hedges against project scope cancellation.</li>
+            <li><strong>Net Terms & Opportunity Cost:</strong> Extending Net 30 terms instead of Net 7 delays cash inflows. In a prime lending rate environment around 11%, carrying R50,000 in overdue receivables costs roughly R458 per month in foregone yield or financing cost.</li>
+            <li><strong>Provisional Tax Reserves:</strong> Non-VAT freelancers should transfer 25% to 30% of every settled invoice into a separate high-yield call account for IRP6 provisional tax submissions (August and February).</li>
+          </ul>
+        </article>
+
+        <!-- Interactive Tool 1: VAT Extractor & Adder -->
+        <article class="info-card">
+          <h3><span class="accent-dot"></span> Interactive 15% SA VAT Calculator</h3>
+          <p>Quickly convert between VAT-exclusive project quotes and VAT-inclusive client budgets using exact integer cent rounding.</p>
+
+          <div class="form-grid-2" style="margin-top: 14px;">
+            <div class="field-group">
+              <label for="toolVatAmount">Amount (ZAR)</label>
+              <input type="number" id="toolVatAmount" value="15000" min="0" step="0.01">
+            </div>
+            <div class="field-group">
+              <label for="toolVatMode">Calculation Mode</label>
+              <select id="toolVatMode">
+                <option value="add">Add 15% VAT (Excl. to Incl.)</option>
+                <option value="extract">Extract 15% VAT (Incl. to Excl.)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result-box">
+            <div class="calc-metric">
+              <span>Net (Excl. VAT)</span>
+              <strong id="resVatExcl">R 15 000.00</strong>
+            </div>
+            <div class="calc-metric">
+              <span>15% VAT Portion</span>
+              <strong id="resVatTax" style="color: #EA580C;">R 2 250.00</strong>
+            </div>
+            <div class="calc-metric">
+              <span>Gross (Incl. VAT)</span>
+              <strong id="resVatIncl">R 17 250.00</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- Interactive Tool 2: Late Payment Opportunity Cost -->
+        <article class="info-card">
+          <h3><span class="accent-dot"></span> Overdue Receivable Cost Estimator</h3>
+          <p>Evaluate the financial impact of late client payments using simple daily accrual on overdue invoice balances.</p>
+
+          <div class="form-grid-3" style="margin-top: 14px;">
+            <div class="field-group">
+              <label for="toolOverduePrincipal">Invoice Balance (R)</label>
+              <input type="number" id="toolOverduePrincipal" value="25000" min="0" step="100">
+            </div>
+            <div class="field-group">
+              <label for="toolOverdueDays">Days Overdue</label>
+              <input type="number" id="toolOverdueDays" value="30" min="1" max="365">
+            </div>
+            <div class="field-group">
+              <label for="toolAnnualRate">Annual Rate (%)</label>
+              <input type="number" id="toolAnnualRate" value="11.25" min="0" max="50" step="0.25">
+            </div>
+          </div>
+
+          <div class="calc-result-box">
+            <div class="calc-metric">
+              <span>Daily Cost</span>
+              <strong id="resDailyCost">R 7.71</strong>
+            </div>
+            <div class="calc-metric">
+              <span>Accrued Interest</span>
+              <strong id="resTotalInterest" style="color: #EA580C;">R 231.16</strong>
+            </div>
+            <div class="calc-metric">
+              <span>Adjusted Value</span>
+              <strong id="resAdjustedTotal">R 25 231.16</strong>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PRODUCT & FIGMA BLUEPRINT -->
+    <section id="view-blueprint" class="view-section">
+      <div class="guide-header">
+        <h2>Predevelopment Architecture & Engineering Notes</h2>
+        <p>How RandLedger was designed from low-fidelity Figma layout grids into a zero-dependency client-side financial application.</p>
+      </div>
+
+      <div class="blueprint-grid">
+        <article class="info-card">
+          <h3><span class="accent-dot"></span> 1. Figma Layout & Visual System</h3>
+          <p>Before writing markup, the interface was structured around a 12-column desktop grid (1400px max container) collapsing to a single-column pane switcher below 1080px.</p>
+          <ul>
+            <li><strong>Color Restraint:</strong> High-contrast charcoal (#1F2937) on white (#FFFFFF) ensures legibility on screen and monochrome office printers, with burnt orange (#EA580C) reserved strictly for primary actions and due balances.</li>
+            <li><strong>A4 Proportions:</strong> The live preview mirrors standard ISO 216 A4 dimensions (210mm x 297mm) so line breaks match the exported PDF.</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <h3><span class="accent-dot"></span> 2. Integer-Cent Arithmetic Engine</h3>
+          <p>Standard IEEE 754 binary floating-point math produces representation errors such as <code>0.1 + 0.2 = 0.30000000000000004</code>, which is unacceptable in accounting software.</p>
+          <ul>
+            <li><strong>Scaled Integer Computation:</strong> All Rand inputs are converted to integer cents via <code>Math.round(amount * 100)</code> prior to multiplication or summation.</li>
+            <li><strong>Locale Formatting:</strong> Final cent totals are divided by 100 and formatted using <code>Intl.NumberFormat('en-ZA')</code> for consistent South African spacing and decimal separators.</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <h3><span class="accent-dot"></span> 3. State & Export Architecture</h3>
+          <p>All user inputs, uploaded logo data URLs, and dynamic line item arrays are managed in a single reactive state object with local storage persistence.</p>
+          <ul>
+            <li><strong>Privacy First:</strong> Client financial records never leave the browser; all PDF rendering runs locally via <code>html2pdf.js</code> with a native CSS <code>@media print</code> fallback.</li>
+            <li><strong>SA Banking Integration:</strong> Selecting a major South African bank automatically maps its universal EFT branch code while keeping the field editable.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="wireframe-diagram">
+        <h3 style="font-size: 16px; font-weight: 700;">Figma Structural Wireframe Overview</h3>
+        <p style="font-size: 13px; color: var(--text-secondary);">Split-pane workspace mapping real-time form state directly into the A4 document DOM tree.</p>
+
+        <div class="wf-canvas">
+          <div class="wf-bar">
+            <span>Constant Sticky Header (Brand Mark + 3 View Tabs)</span>
+            <span>64px Height</span>
+          </div>
+          <div class="wf-bar">
+            <span>Workspace Action Toolbar (Sample Data | Clear | Print | Download PDF)</span>
+            <span>56px Height</span>
+          </div>
+          <div class="wf-cols">
+            <div class="wf-box">
+              <strong>Left Pane: Structured Data Entry (52% Width)</strong>
+              <p style="margin-top: 8px;">Card 1: Logo Upload + Supplier CIPC/VAT</p>
+              <p>Card 2: Client Details + PO Ref</p>
+              <p>Card 3: Invoice Number + Net Terms</p>
+              <p>Card 4: Dynamic Line Items + Discounts</p>
+              <p>Card 5: SA Bank Selector + EFT Details</p>
+            </div>
+            <div class="wf-box orange-outline">
+              <strong>Right Pane: Sticky A4 Document Canvas (48% Width)</strong>
+              <p style="margin-top: 8px;">Top Accent Strip (#EA580C)</p>
+              <p>Supplier Identity & Tax Invoice Metadata</p>
+              <p>Client Block & ZAR Currency Summary</p>
+              <p>Itemized Table + Integer-Cent Totals</p>
+              <p>SA EFT Block + Settlement Footer</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>RandLedger</strong> &mdash; South African Freelance Invoicing & Financial Literacy Tool.
+      </div>
+      <div class="footer-links">
+        <span>Built with Precision ZAR Math</span>
+        <span>&copy; 2026 All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Subtle Toast Feedback -->
+  <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
+
+<script src="invoice.js"></script>
+</body>
+</html>
